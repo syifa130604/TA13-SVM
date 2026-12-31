@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Nunito, sans-serif; background: #e9e7ff; color: #241f4d; min-height: 100vh; padding: 20px; text-align: center; }
+h1, h2, h3 { font-family: 'Baloo 2', sans-serif; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; }
+nav { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+button { font: 700 1rem Nunito, sans-serif; border: 0; border-radius: 99px; padding: 11px 20px; cursor: pointer; background: #fff; color: #241f4d; }
+button.aktif, .utama { background: #4b3fd1; color: #fff; }
+button:disabled { opacity: .6; }
+:focus-visible { outline: 3px solid #f59e0b; }
+.halaman { display: none; max-width: 760px; margin: auto; flex-direction: column; align-items: center; gap: 18px; }
+.halaman.aktif { display: flex; }
+.duo { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: flex-start; width: 100%; }
+.duo > div { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.panel { width: 100%; background: #fff; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.panel[hidden] { display: none; }
+#obrolan { width: 100%; max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.chat { background: #f0effa; padding: 12px 16px; border-radius: 18px 18px 18px 4px; align-self: flex-start; text-align: left; max-width: 90%; animation: muncul .35s ease-out; }
+.chat.saya { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: #4b3fd1; color: #fff; }
+.chat.hijau { background: #c9f5df; }
+.chat.merah { background: #ffd5da; }
+.coba { cursor: pointer; align-self: stretch; max-width: 100%; }
+.coba:hover { transform: scale(1.03); }
+textarea { width: 100%; padding: 14px; border: 2px solid #d8d5f5; border-radius: 16px; font: inherit; }
+img { width: 100%; border-radius: 12px; }
+
+/* Emotikon 3D */
+.muka { width: 120px; height: 120px; border-radius: 50%; position: relative; flex: none; animation: melayang 2.5s ease-in-out infinite; }
+.senang { background: radial-gradient(circle at 35% 28%, #fff7b0, #ffcc33 55%, #e89500); box-shadow: inset -8px -10px 18px #a8600055, 0 14px 20px #241f4d33; }
+.marah { background: radial-gradient(circle at 35% 28%, #ffc09a, #ff5a36 55%, #b81d12); box-shadow: inset -8px -10px 18px #6b000066, 0 14px 20px #241f4d33; animation: getar .5s linear infinite; }
+.muka i { position: absolute; top: 40px; width: 16px; height: 21px; border-radius: 50%; background: radial-gradient(circle at 60% 30%, #fff 0 3px, #2b1605 4px); animation: kedip 4s infinite; }
+.muka i:first-child { left: 32px; }
+.muka i:nth-child(2) { right: 32px; }
+.muka b { position: absolute; left: 32px; width: 56px; height: 28px; }
+.senang b { top: 72px; background: #5b1a0a; border-radius: 4px 4px 56px 56px; border-top: 6px solid #fff; }
+.marah b { top: 82px; border-top: 7px solid #3a0500; border-radius: 50%; }
+.marah::before, .marah::after { content: ''; position: absolute; top: 30px; width: 30px; height: 7px; border-radius: 9px; background: #3a0500; }
+.marah::before { left: 23px; transform: rotate(24deg); }
+.marah::after { right: 23px; transform: rotate(-24deg); }
+
+#gelembung span { position: fixed; bottom: -60px; font-size: 2rem; opacity: .5; pointer-events: none; z-index: -1; animation: naik 14s linear infinite; }
+.pecah { position: fixed; top: 100%; font-size: 2.2rem; pointer-events: none; animation: terbang 2s ease-in forwards; }
+@keyframes muncul { from { opacity: 0; transform: translateY(12px) scale(.9); } }
+@keyframes melayang { 50% { transform: translateY(-9px); } }
+@keyframes getar { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes kedip { 96% { transform: scaleY(.1); } }
+@keyframes naik { to { transform: translateY(-115vh) rotate(25deg); } }
+@keyframes terbang { to { transform: translateY(-105vh) rotate(40deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .pecah { display: none; } }
+/* Halaman Awal dan Analisis: kuning lembut */
+body { background: #fff6bf; transition: background .4s; }
+/* Halaman Contoh kalimat: ungu muda */
+body[data-aktif="contoh"] { background: #e9e0ff; }
+#reset { background: #241f4d; color: #fff; }
+body[data-aktif="analisis"] { background: #e9e0ff; }

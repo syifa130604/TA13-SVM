@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Nada Komentar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="gelembung" aria-hidden="true"></div>
+  <nav>
+    <button data-hal="awal" class="aktif">Awal</button>
+    <button data-hal="analisis">Analisis</button>
+    <button data-hal="contoh">Contoh kalimat</button>
+    <button id="reset">Reset</button>
+  </nav>
+
+  <section id="awal" class="halaman aktif">
+    <h1>Komentarmu terdengar seperti apa?</h1>
+    <p>Tulis ulasan, lalu model SVM menilai apakah nadanya positif atau negatif.</p>
+    <div class="duo">
+      <div><div class="muka senang"><i></i><i></i><b></b></div><p class="chat hijau">Makanannya enak, pelayanannya ramah!</p></div>
+      <div><div class="muka marah"><i></i><i></i><b></b></div><p class="chat merah">Kecewa, pesanannya lama sekali.</p></div>
+    </div>
+    <button class="utama" data-hal="analisis">Coba sekarang</button>
+  </section>
+
+  <section id="analisis" class="halaman">
+    <div class="panel">
+      <div id="muka" class="muka senang"><i></i><i></i><b></b></div>
+      <div id="obrolan" aria-live="polite"><p class="chat">Halo! Tulis ulasanmu di bawah ini.</p></div>
+      <textarea id="teks" rows="3" aria-label="Ulasan" placeholder="Contoh: tempatnya nyaman dan bersih"></textarea>
+      <button id="kirim" class="utama">Analisis</button>
+    </div>
+    <div class="panel" id="awan" hidden>
+      <h2 id="judulAwan"></h2>
+      <img id="gambar" alt="WordCloud dari ulasan yang kamu tulis">
+    </div>
+  </section>
+
+  <section id="contoh" class="halaman">
+    <h2>Pilih kalimat untuk mencobanya</h2>
+    <div class="duo">
+      <div>
+        <h3>Patut ditiru</h3>
+        <p class="chat hijau coba">Makanannya enak dan pelayanannya ramah.</p>
+        <p class="chat hijau coba">Tempatnya nyaman, bersih, dan cocok untuk keluarga.</p>
+        <p class="chat hijau coba">Terima kasih, saya sangat puas dan pasti datang lagi.</p>
+      </div>
+      <div>
+        <h3>Sebaiknya dihindari</h3>
+        <p class="chat merah coba">Makanannya sampah, tidak enak sama sekali!</p>
+        <p class="chat merah coba">Pelayanannya bodoh, bikin marah saja.</p>
+        <p class="chat merah coba">Tempat jelek dan kotor, jangan ke sini!</p>
+      </div>
+    </div>
+    <p>Kritik tetap boleh. Sampaikan masalahnya tanpa menghina, misalnya: “Pesanan saya datang terlambat, mohon diperbaiki.”</p>
+  </section>
+  <script src="/static/script.js"></script>
+</body>
+</html>
